@@ -350,26 +350,35 @@ if st.button("⚡ CHECK MY SOLUTION", use_container_width=True):
 
 # ---------------- SOLUTION REVEAL ----------------
 
+def reveal_complete_solution():
+
+    solution = get_solution(INITIAL_GRID)
+
+    if solution is not None:
+
+        for r in range(4):
+            for c in range(4):
+                st.session_state[f"cell_{r}_{c}"] = solution[r][c]
+
+        st.session_state.won = True
+        st.session_state.revealed = True
+
+    else:
+        st.session_state.revealed = False
+
+
 with st.expander("🔐 REVEAL MISSION SOLUTION"):
 
     st.write("Need help? Reveal one complete valid solution.")
 
-    if st.button("REVEAL COMPLETE SOLUTION"):
+    st.button(
+        "🚀 REVEAL COMPLETE SOLUTION",
+        on_click=reveal_complete_solution,
+        use_container_width=True
+    )
 
-        solution = get_solution(INITIAL_GRID)
-
-        if solution is not None:
-            for r in range(4):
-                for c in range(4):
-                    st.session_state[f"cell_{r}_{c}"] = solution[r][c]
-
-            st.session_state.won = True
-            st.rerun()
-
-        else:
-            st.error("No solution found for this puzzle.")
-
-
+    if st.session_state.get("revealed", False):
+        st.success("🏆 COMPLETE SOLUTION REVEALED! Check the Galactic Signal Grid above.")
 # ---------------- FOOTER ----------------
 
 st.divider()
