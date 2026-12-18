@@ -273,22 +273,49 @@ with col2:
 
 
 # ---------------- INTERACTIVE GRID ----------------
+st.subheader("🛸 Galactic Signal Grid")
+
+st.markdown("""
+<style>
+div[data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+}
+
+div[data-testid="column"] {
+    min-width: 0 !important;
+    width: 25% !important;
+    flex: 1 1 25% !important;
+}
+
+div[data-testid="stSelectbox"] {
+    min-width: 0 !important;
+}
+
+div[data-testid="stSelectbox"] label {
+    font-size: 10px !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    min-width: 0 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 for r in range(4):
-    cols = st.columns(4)
+    cols = st.columns(4, gap="small")
 
     for c in range(4):
         with cols[c]:
             key = f"cell_{r}_{c}"
 
             st.selectbox(
-                f"Row {r + 1}, Column {c + 1}",
+                f"R{r+1} C{c+1}",
                 options=[0, 1, 2, 3, 4],
                 format_func=lambda x: "—" if x == 0 else str(x),
                 key=key,
                 disabled=(INITIAL_GRID[r][c] != 0)
             )
-
 
 # ---------------- ANSWER VALIDATION ----------------
 
